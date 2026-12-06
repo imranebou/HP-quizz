@@ -21,7 +21,7 @@ class Q(BaseModel):
 class Batch(BaseModel):
     questions: list[Q]
 
-PROMPT = """Livre : {title}. Thème : {theme}.
+PROMPT = """{kind} : {title}. Thème : {theme}.
 À partir UNIQUEMENT des extraits ci-dessous, écris {n} questions de quiz en français, avec une seule bonne réponse
 et 3 mauvaises réponses plausibles. Varie la difficulté de 1 (facile) à 5 (détail obscur). Pas de questions
 qui dépendent de l'extrait ("selon le texte..."). Les 4 options doivent être clairement distinctes
@@ -53,14 +53,14 @@ def ingest(title: str, text: str):
         col.add(documents=part, ids=[str(i + j) for j in range(len(part))])
     return col
 
-def generate(col, title):
+def generate(col, title, kind="Livre", themes=THEMES):
     out, seen, tries = [], set(), 0
     while len(out) < PER_BOOK and tries < PER_BOOK:  # tries borne le coût si le LLM dérape
         tries += 1
-        theme = random.choice(THEMES)
+        theme = random.choice(themes)
         docs = col.query(query_texts=[theme], n_results=30)["documents"][0]
         ctx = "\n---\n".join(random.sample(docs, 5))
-        for q in llm.invoke(PROMPT.format(title=title, theme=theme, n=PER_CALL, ctx=ctx)).questions:
+        for q in llm.invoke(PROMPT.format(kind=kind, title=title, theme=theme, n=PER_CALL, ctx=ctx)).questions:
             options = [q.correct, *q.wrong]
             if q.question in seen or len(set(options)) < 4:
                 continue

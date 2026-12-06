@@ -6,3 +6,5 @@ books/
 __pycache__/
 .DS_Store
 .hallmark/
+static/questions.json
+films/
