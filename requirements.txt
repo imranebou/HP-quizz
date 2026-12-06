@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pypdf
+chromadb
+langchain-anthropic
+python-dotenv

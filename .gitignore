@@ -1,0 +1,8 @@
+.env
+.venv/
+chroma/
+books/
+*.log
+__pycache__/
+.DS_Store
+.hallmark/

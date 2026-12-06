@@ -1,0 +1,55 @@
+/* Hallmark · shape: app screen · genre: playful · theme: Hum (deal 1/3, seed harry-potter-quiz-game-9c73·036b6073·2026-12-06·r0)
+ * nav: one torn header band, no sidebar · signature: answer tiles as card stock that press down, the right one turning mint · states: loading, empty, error, question, answered, result
+ * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, one theme and no log to differ from; kept the theme's torn header as the single ornament and left the hills and kraft strip out */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.012 0.09' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23f)'/%3E%3C/svg%3E");
+  --measure: 640px;
+}
+
+body { background: var(--grain), var(--fibre), var(--color-paper); min-height: 100dvh; }
+.wrap { max-width: var(--measure); margin-inline: auto; padding-inline: var(--space-md); }
+
+/* the one torn sheet: header band, bottom edge cut by hand */
+.band { position: relative; margin-bottom: var(--space-xl); filter: var(--shadow-paper); }
+.band > div { background: var(--grain), var(--fibre), var(--color-paper-3); padding-block: var(--space-xl) var(--space-2xl);
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 96% 92%, 91% 87%, 86% 94%, 80% 88%, 74% 93%, 68% 87%, 61% 94%, 55% 89%, 48% 95%, 42% 88%, 35% 93%, 29% 87%, 22% 94%, 16% 89%, 9% 93%, 4% 88%, 0 93%); }
+.band h1 { max-width: none; }
+.band p { color: var(--color-muted); margin-top: var(--space-xs); }
+
+.card { background: var(--grain), var(--fibre), var(--color-card); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-lg); margin-bottom: var(--space-xl); }
+.card > * + * { margin-top: var(--space-md); }
+.label { font-size: var(--text-sm); color: var(--color-muted); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+
+/* card stock: the signature control */
+.btn, .pill { --edge: 5px; min-height: 54px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); font-weight: 600; color: var(--color-ink); cursor: pointer;
+  background: var(--grain), var(--fibre), var(--color-card);
+  box-shadow: inset 0 0 0 1px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge);
+  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap), background-color var(--dur-micro) var(--ease-snap); }
+.btn:hover:not(:disabled), .pill:hover:not(:disabled) { --edge: 7px; translate: 0 -2px; }
+.btn:active:not(:disabled), .pill:active:not(:disabled) { --edge: 1px; translate: 0 4px; }
+.btn:disabled, .pill:disabled { cursor: default; }
+.btn--primary { background: var(--grain), var(--fibre), var(--color-accent); box-shadow: 0 var(--edge) 0 0 var(--color-accent-deep); transition-timing-function: var(--ease-spring); }
+.pill { min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-pill); font-weight: 500; }
+.pill[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); box-shadow: 0 var(--edge) 0 0 var(--color-ink-2); }
+
+.opt { display: block; width: 100%; text-align: left; padding: var(--space-sm) var(--space-md); font-weight: 500; min-height: 54px; line-height: 1.35; }
+.opt.right { background: var(--color-mint); box-shadow: 0 var(--edge) 0 0 var(--color-mint-deep); }
+.opt.wrong { background: var(--color-accent-3); box-shadow: 0 var(--edge) 0 0 var(--color-ink-2); }
+.opts { display: grid; gap: var(--space-sm); }
+
+.question { font-size: var(--text-2xl); line-height: 1.2; max-width: none; text-wrap: pretty; }
+.track { height: 8px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: hidden; }
+.track > i { display: block; height: 100%; width: 100%; background: var(--color-accent-deep); transform-origin: left; transition: transform var(--dur-short) var(--ease-snap); }
+.meta { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--color-muted); }
+.score { font-size: var(--text-3xl); }
+mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); color: inherit; box-decoration-break: clone; padding-inline: var(--space-2xs); }
+.msg { color: var(--color-muted); }
+.err { color: var(--color-error); }
+.skel { height: 54px; border-radius: var(--radius-stock); background: var(--color-paper-3); }
+.lang { justify-content: flex-end; margin-bottom: var(--space-md); }

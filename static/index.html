@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Harry Potter</title>
+<meta name="description" content="Quiz Harry Potter : cent questions par tome, quatre réponses, cinq niveaux de difficulté.">
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<header class="band"><div><div class="wrap">
+  <div class="row lang" role="group" aria-label="Langue / Language" id="lang"></div>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+</div></div></header>
+<main class="wrap" id="app" aria-live="polite"><noscript>Ce quiz a besoin de JavaScript.</noscript></main>
+<script>
+const TXT = {
+  fr: { title: "Quiz Harry Potter", sub: "Cent questions par tome, tirées des livres. Une seule bonne réponse sur quatre.",
+    loadBooks: "Chargement des livres", down: "Le serveur ne répond pas.", retry: "Réessayer", none: "Aucune question pour l'instant. Lancez generate.py pour en créer.",
+    pickBook: "Choisissez un tome", pickLevel: "Choisissez un niveau", all: "Tous", level: n => `Niveau ${n}`, play: "Jouer",
+    loadErr: "Impossible de charger le quiz.", back: "Retour", noQ: "Pas de question à ce niveau pour ce tome.", change: "Changer de choix",
+    qOf: (i, n) => `Question ${i} sur ${n}`, next: "Question suivante", seeScore: "Voir le score", net: "Erreur réseau, réessayez.",
+    right: "Bonne réponse.", wrong: "Raté, la bonne réponse est en vert.", scoreOf: (s, n) => `${s} sur ${n}`,
+    verdict: ["Digne de Poudlard.", "Pas mal, relisez quelques chapitres.", "Retour à la bibliothèque."], again: "Rejouer", otherBook: "Changer de tome",
+    books: { "Sorcerer’s Stone": "À l'école des sorciers", "Chamber of Secrets": "La Chambre des secrets", "Prisoner of Azkaban": "Le Prisonnier d'Azkaban",
+      "Goblet of Fire": "La Coupe de feu", "Order of the Phoenix": "L'Ordre du Phénix", "Half-Blood Prince": "Le Prince de sang-mêlé", "Deathly Hallows": "Les Reliques de la Mort" } },
+  en: { title: "Harry Potter Quiz", sub: "One hundred questions per book, drawn from the novels. Four answers, only one is right.",
+    loadBooks: "Loading books", down: "The server is not responding.", retry: "Try again", none: "No questions yet. Run generate.py to create them.",
+    pickBook: "Pick a book", pickLevel: "Pick a level", all: "All", level: n => `Level ${n}`, play: "Play",
+    loadErr: "Could not load the quiz.", back: "Back", noQ: "No question at this level for this book.", change: "Change selection",
+    qOf: (i, n) => `Question ${i} of ${n}`, next: "Next question", seeScore: "See score", net: "Network error, try again.",
+    right: "Correct.", wrong: "Missed, the right answer is in green.", scoreOf: (s, n) => `${s} out of ${n}`,
+    verdict: ["Worthy of Hogwarts.", "Not bad, reread a few chapters.", "Back to the library."], again: "Play again", otherBook: "Change book",
+    books: {} },
+};
+let lang = localStorage.lang || (navigator.language.startsWith("fr") ? "fr" : "en");
+const T = () => TXT[lang];
+const bookName = b => { const k = b.replace("Harry Potter and the ", ""); return T().books[k] || k; };
+
+const app = document.getElementById("app");
+// site statique (GitHub Pages) : tout le quiz tient dans questions.json, chargé une fois
+let DB;
+const load = async () => DB ??= await fetch("questions.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const quiz = (book, difficulty, n = 10) => {
+  const pool = DB[book].map((q, id) => ({ ...q, id })).filter(q => !difficulty || q.difficulty === difficulty);
+  for (let k = pool.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pool[k], pool[j]] = [pool[j], pool[k]]; }
+  // sans traduction "en", on retombe sur le français
+  return pool.slice(0, n).map(q => { const t = lang === "en" && q.en ? q.en : q; return { id: q.id, difficulty: q.difficulty, question: t.question, options: t.options, answer: q.answer }; });
+};
+const el = (tag, attrs = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), attrs);
+  e.append(...kids); return e;
+};
+const show = (...nodes) => app.replaceChildren(el("section", { className: "card" }, ...nodes));
+const state = { book: null, level: 0 };
+let qs, i, score;
+
+function head() {
+  document.documentElement.lang = lang; document.title = T().title;
+  title.textContent = T().title; sub.textContent = T().sub;
+  document.getElementById("lang").replaceChildren(...["fr", "en"].map(l =>
+    el("button", { className: "pill", ariaPressed: String(l === lang), onclick: () => { lang = localStorage.lang = l; head(); menu(); } }, l.toUpperCase())));
+}
+
+async function menu() {
+  show(el("p", { className: "label" }, T().loadBooks), el("div", { className: "skel" }));
+  let books;
+  try { books = Object.keys(await load()); }
+  catch { return show(el("p", { className: "err" }, T().down), el("button", { className: "btn", onclick: menu }, T().retry)); }
+  if (!books.length) return show(el("p", {}, T().none));
+  state.book = books.includes(state.book) ? state.book : books[0];
+
+  const group = (items, key, label) => {
+    const row = el("div", { className: "row", role: "group", ariaLabel: label });
+    const draw = () => row.replaceChildren(...items.map(([v, text]) =>
+      el("button", { className: "pill", ariaPressed: String(state[key] === v), onclick: () => { state[key] = v; draw(); } }, text)));
+    draw(); return row;
+  };
+  show(
+    el("p", { className: "label" }, T().pickBook),
+    group(books.map(b => [b, bookName(b)]), "book", T().pickBook),
+    el("p", { className: "label" }, T().pickLevel),
+    group([[0, T().all], ...[1, 2, 3, 4, 5].map(n => [n, T().level(n)])], "level", T().pickLevel),
+    el("button", { className: "btn btn--primary", onclick: play }, T().play),
+  );
+}
+
+async function play() {
+  show(el("div", { className: "skel" }), el("div", { className: "skel" }));
+  try { await load(); qs = quiz(state.book, state.level); }
+  catch { return show(el("p", { className: "err" }, T().loadErr), el("button", { className: "btn", onclick: menu }, T().back)); }
+  if (!qs.length) return show(el("p", {}, T().noQ), el("button", { className: "btn", onclick: menu }, T().change));
+  i = score = 0; ask();
+}
+
+function ask() {
+  if (i >= qs.length) return end();
+  const q = qs[i];
+  const fb = el("p", { className: "msg" });
+  const next = el("button", { className: "btn btn--primary", hidden: true, onclick: () => { i++; ask(); } }, i + 1 === qs.length ? T().seeScore : T().next);
+  const bar = el("i"); bar.style.transform = `scaleX(${i / qs.length})`;
+  const buttons = q.options.map((text, k) => el("button", { className: "btn opt", onclick: () => {
+    buttons.forEach(b => b.disabled = true);
+    const right = q.answer;
+    buttons[right].classList.add("right");
+    if (k === right) score++; else buttons[k].classList.add("wrong");
+    fb.replaceChildren(k === right ? T().right : T().wrong);
+    next.hidden = false; next.focus();
+  } }, text));
+  show(
+    el("div", { className: "meta" }, el("span", {}, T().qOf(i + 1, qs.length)), el("span", {}, T().level(q.difficulty))),
+    el("div", { className: "track" }, bar),
+    el("h2", { className: "question" }, q.question),
+    el("div", { className: "opts" }, ...buttons), fb, next,
+  );
+}
+
+function end() {
+  const part = score / qs.length;
+  show(
+    el("h2", { className: "score" }, el("mark", {}, T().scoreOf(score, qs.length))),
+    el("p", {}, T().verdict[part >= 0.8 ? 0 : part >= 0.5 ? 1 : 2]),
+    el("div", { className: "row" },
+      el("button", { className: "btn btn--primary", onclick: play }, T().again),
+      el("button", { className: "btn", onclick: menu }, T().otherBook)),
+  );
+}
+head(); menu();
+</script>
