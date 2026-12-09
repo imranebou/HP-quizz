@@ -29,6 +29,7 @@ try {
     }
     const txt = await page.evaluate(() => document.body.innerText);
     if (!/\d+ ?\/ ?10|points/.test(txt)) fail(`écran de fin absent (${lang})`);
+    if (!/record|personal best/i.test(txt)) fail(`le record n'apparaît pas à la fin (${lang})`);
     console.log(`ok ${lang}${blocked ? " (stockage bloqué)" : ""} : 10 questions, fin de partie atteinte`);
     await page.close();
   }

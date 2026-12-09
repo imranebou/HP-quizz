@@ -27,7 +27,7 @@
 <script src="emblems.js"></script>
 <script>
 const TXT = {
-  fr: { credit: "Fait par Imrane", privacy: "Vie privée : le jeu garde sur votre appareil votre pseudo, votre maison et vos points. Quand le classement est actif, le pseudo, un identifiant aléatoire, la maison et les points de la semaine sont enregistrés dans un Google Sheet. Les polices sont chargées depuis Google Fonts et Fontshare, qui voient votre adresse IP.", share: "Copier mon résultat", copied: "Copié !", shareText: (s, n, h) => `Quiz Harry Potter : ${s}/${n} pour ${h} !`, credits: "Crédits", fan: "Projet de fan, non affilié à J.K. Rowling, Warner Bros. ni à leurs éditeurs. Harry Potter est une marque de ses ayants droit.", iconsBy: "Icônes des maisons :", licence: "licence", pickHouse: "Choisissez votre maison", changeHouse: "Changer de maison",
+  fr: { credit: "Fait par Imrane", newBest: "Nouveau record !", best: n => `Votre record sur ce quiz : ${n} sur 10.`, privacy: "Vie privée : le jeu garde sur votre appareil votre pseudo, votre maison et vos points. Quand le classement est actif, le pseudo, un identifiant aléatoire, la maison et les points de la semaine sont enregistrés dans un Google Sheet. Les polices sont chargées depuis Google Fonts et Fontshare, qui voient votre adresse IP.", share: "Copier mon résultat", copied: "Copié !", shareText: (s, n, h) => `Quiz Harry Potter : ${s}/${n} pour ${h} !`, credits: "Crédits", fan: "Projet de fan, non affilié à J.K. Rowling, Warner Bros. ni à leurs éditeurs. Harry Potter est une marque de ses ayants droit.", iconsBy: "Icônes des maisons :", licence: "licence", pickHouse: "Choisissez votre maison", changeHouse: "Changer de maison",
     houses: { gryffondor: ["Gryffondor", "Courage et audace"], serpentard: ["Serpentard", "Ambition et ruse"], poufsouffle: ["Poufsouffle", "Loyauté et travail"], serdaigle: ["Serdaigle", "Sagesse et savoir"], moldu: ["Moldu", "Pas de magie, mais du talent", "les Moldus"] },
     pts: (n, h) => `+${n} ${n > 1 ? "points" : "point"} pour ${h} !`, total: n => `${n} points`,
     housePts: (n, h, t) => `${n} points ce tour pour ${h}. Total sur cet appareil : ${t} points.`, muggleEnd: "Nos Moldus ont du talent", kinds: ["Livres", "Films"], pickFilm: "Choisissez un film",
@@ -41,10 +41,10 @@ const TXT = {
     loadErr: "Impossible de charger le quiz.", back: "Retour", noQ: "Pas de question à ce niveau pour ce tome.", change: "Changer de choix",
     qOf: (i, n) => `Question ${i} sur ${n}`, next: "Question suivante", seeScore: "Voir le score",
     right: "Bonne réponse.", wrong: "Raté. La bonne réponse est en surbrillance.", scoreOf: (s, n) => `${s} sur ${n}`,
-    verdict: ["Sort interdit ! Direction le cours de Défense contre les forces du Mal.", "Pas terrible, relisez quelques chapitres.", "Pas mal du tout, sorcier !", "Digne de Poudlard.", "Parfait ! Dumbledore serait fier de vous."], again: "Rejouer", otherBook: "Changer de tome",
+    verdict: ["Sort interdit ! Direction le cours de Défense contre les forces du Mal.", "Pas terrible, relisez quelques chapitres.", "Pas mal du tout, sorcier !", "Digne de Poudlard.", "Parfait ! Dumbledore serait fier de vous."], again: "Rejouer", otherBook: "Autre quiz",
     books: { "Sorcerer’s Stone": "À l’école des sorciers", "Chamber of Secrets": "La Chambre des secrets", "Prisoner of Azkaban": "Le Prisonnier d’Azkaban",
       "Goblet of Fire": "La Coupe de feu", "Order of the Phoenix": "L’Ordre du Phénix", "Half-Blood Prince": "Le Prince de sang-mêlé", "Deathly Hallows": "Les Reliques de la Mort", "Deathly Hallows – Part 1": "Les Reliques de la Mort, partie 1", "Deathly Hallows – Part 2": "Les Reliques de la Mort, partie 2" } },
-  en: { credit: "Made by Imrane", privacy: "Privacy: the game keeps your nickname, house and points on your device. When the leaderboard is on, the nickname, a random id, the house and this week's points are stored in a Google Sheet. Fonts are loaded from Google Fonts and Fontshare, which see your IP address.", share: "Copy my result", copied: "Copied!", shareText: (s, n, h) => `Harry Potter quiz: ${s}/${n} for ${h}!`, credits: "Credits", fan: "Fan project, not affiliated with J.K. Rowling, Warner Bros. or their publishers. Harry Potter is a trademark of its owners.", iconsBy: "House icons:", licence: "licence", pickHouse: "Choose your house", changeHouse: "Change house",
+  en: { credit: "Made by Imrane", newBest: "New personal best!", best: n => `Your best on this quiz: ${n} out of 10.`, privacy: "Privacy: the game keeps your nickname, house and points on your device. When the leaderboard is on, the nickname, a random id, the house and this week's points are stored in a Google Sheet. Fonts are loaded from Google Fonts and Fontshare, which see your IP address.", share: "Copy my result", copied: "Copied!", shareText: (s, n, h) => `Harry Potter quiz: ${s}/${n} for ${h}!`, credits: "Credits", fan: "Fan project, not affiliated with J.K. Rowling, Warner Bros. or their publishers. Harry Potter is a trademark of its owners.", iconsBy: "House icons:", licence: "licence", pickHouse: "Choose your house", changeHouse: "Change house",
     houses: { gryffondor: ["Gryffindor", "Courage and daring"], serpentard: ["Slytherin", "Ambition and cunning"], poufsouffle: ["Hufflepuff", "Loyalty and hard work"], serdaigle: ["Ravenclaw", "Wisdom and learning"], moldu: ["Muggle", "No magic, but plenty of talent", "the Muggles"] },
     pts: (n, h) => `+${n} ${n > 1 ? "points" : "point"} for ${h}!`, total: n => `${n} points`,
     housePts: (n, h, t) => `${n} points this round for ${h}. Total on this device: ${t} points.`, muggleEnd: "Our Muggles have talent", kinds: ["Books", "Films"], pickFilm: "Pick a film",
@@ -58,7 +58,7 @@ const TXT = {
     loadErr: "Could not load the quiz.", back: "Back", noQ: "No question at this level for this book.", change: "Change selection",
     qOf: (i, n) => `Question ${i} of ${n}`, next: "Next question", seeScore: "See score",
     right: "Correct.", wrong: "Missed. The right answer is highlighted.", scoreOf: (s, n) => `${s} out of ${n}`,
-    verdict: ["Forbidden spell! Off to Defence Against the Dark Arts class.", "Not great, reread a few chapters.", "Not bad at all, wizard!", "Worthy of Hogwarts.", "Perfect! Dumbledore would be proud."], again: "Play again", otherBook: "Change book",
+    verdict: ["Forbidden spell! Off to Defence Against the Dark Arts class.", "Not great, reread a few chapters.", "Not bad at all, wizard!", "Worthy of Hogwarts.", "Perfect! Dumbledore would be proud."], again: "Play again", otherBook: "Another quiz",
     books: {} },
 };
 // Safari privé, cookies bloqués : localStorage lève une erreur. On retombe alors sur la mémoire de la page, le jeu marche sans sauvegarde.
@@ -255,6 +255,12 @@ async function shareScore(e) {
   if (navigator.share) return void navigator.share(data).catch(() => {});
   await navigator.clipboard.writeText(`${data.text} ${data.url}`); e.target.textContent = T().copied;
 }
+function record() {   // meilleur score par quiz, gardé sur l'appareil
+  let all; try { all = JSON.parse(local.get("best")) || {}; } catch { all = {}; }
+  const prev = all[state.book], isNew = score > (prev || 0);
+  if (isNew) local.set("best", JSON.stringify({ ...all, [state.book]: score }));
+  return isNew ? T().newBest : prev ? T().best(prev) : "";
+}
 function end() {
   const [tier, found] = ending(score / qs.length), sp = house === "moldu" ? MUGGLE_END : found;
   const name = el("strong", { className: "spell" }, (Array.isArray(sp.name) ? sp.name[lang === "fr" ? 0 : 1] : sp.name) + (lang === "fr" ? " !" : "!"));
@@ -263,6 +269,7 @@ function end() {
     el("h2", { className: "score" }, el("mark", {}, T().scoreOf(score, qs.length))),
     name,
     el("p", {}, T().verdict[tier]),
+    el("p", { className: "msg" }, record()),
     el("p", { className: "msg" }, T().housePts(gained, houseFor(), totals[house] || 0)),
     el("div", { className: "row" },
       el("button", { className: "btn btn--primary", onclick: play }, T().again),
