@@ -4,6 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from langchain_anthropic import ChatAnthropic
+from store import save
 
 load_dotenv()
 BATCH = 25
@@ -33,5 +34,5 @@ for book, qs in data.items():
             if t.answer != q["answer"]:  # le modèle a réordonné les options : on garde le français
                 print("answer mismatch, question skipped"); continue
             q["en"] = {"question": t.question, "options": t.options}
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+        save(path, data)
         print(book, i + len(part), "/", len(todo))

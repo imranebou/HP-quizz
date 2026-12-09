@@ -17,7 +17,7 @@ html[data-theme="serdaigle"] { --color-paper: oklch(14% 0.048 264); --color-pape
   --color-accent: var(--h-serdaigle-accent); --color-accent-ink: oklch(16% 0.05 264); --color-focus: oklch(78% 0.11 70); --heat-0: oklch(9% 0.04 264);
   }
 html[data-theme="moldu"] { --color-paper: oklch(24% 0.008 250); --color-paper-2: var(--h-moldu-bg); --color-paper-3: oklch(34% 0.012 250);
-  --color-ink: var(--h-moldu-ink); --color-ink-2: var(--h-moldu-ink-2); --color-muted: oklch(68% 0.01 250); --color-rule: oklch(95% 0.005 250 / 0.14);
+  --color-ink: var(--h-moldu-ink); --color-ink-2: var(--h-moldu-ink-2); --color-muted: oklch(74% 0.01 250); --color-rule: oklch(95% 0.005 250 / 0.14);
   --color-accent: var(--h-moldu-accent); --color-accent-ink: oklch(18% 0.01 250); --color-focus: oklch(80% 0.1 245); --heat-0: oklch(14% 0.008 250);
   --font-display: ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display); --display-weight: 700;
   --radius-card: 12px; --radius-well: 8px; --radius-pill: 8px; }

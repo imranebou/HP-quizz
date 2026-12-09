@@ -2,6 +2,7 @@
 import json, re, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 import generate as g
+from store import save
 
 FILMS = {  # titre du quiz (même nom que le livre) -> article Wikipédia
     "Harry Potter and the Sorcerer’s Stone": "Harry Potter and the Philosopher's Stone (film)",
@@ -58,4 +59,4 @@ if __name__ == "__main__":
         if len(data.get(key, [])) >= g.PER_BOOK:  # déjà fait
             continue
         data[key] = g.generate(g.ingest(key, sections(wiki(article))), key, kind="Film", themes=THEMES, rules=RULES)
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+        save(path, data)

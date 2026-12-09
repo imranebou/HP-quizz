@@ -22,6 +22,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check questions.json
+        run: python3 check.py
       - name: Build site (static/ + questions.json)
         run: mkdir _site && cp -r static/. _site/ && cp questions.json _site/
       - uses: actions/configure-pages@v5

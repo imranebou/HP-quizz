@@ -5,6 +5,7 @@ import chromadb
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
+from store import save
 from langchain_anthropic import ChatAnthropic
 
 load_dotenv()
@@ -82,4 +83,4 @@ if __name__ == "__main__":
             if title in data:  # déjà généré, on ne repaie pas
                 continue
             data[title] = generate(ingest(title, text), title)
-            path.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+            save(path, data)

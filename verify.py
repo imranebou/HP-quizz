@@ -4,6 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from pydantic import BaseModel
 from langchain_anthropic import ChatAnthropic
+from store import save
 
 load_dotenv()
 class V(BaseModel):
@@ -29,4 +30,4 @@ for title, qs in data.items():
     for a in range(0, len(qs), 20):
         items = "\n".join(f"[{a+j}] {q['question']} | " + " | ".join(f"{k}:{o}" for k, o in enumerate(q["options"])) + f" | marquée:{q['answer']}" for j, q in enumerate(qs[a:a+20]))
         flags += [v.model_dump() for v in llm.invoke(PROMPT.format(src=src, items=items)).items if v.verdict != "ok"]
-    res[title] = flags; out.write_text(json.dumps(res, ensure_ascii=False, indent=1)); print(title, len(flags), "signalées", flush=True)
+    res[title] = flags; save(out, res); print(title, len(flags), "signalées", flush=True)

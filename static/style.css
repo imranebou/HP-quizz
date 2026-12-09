@@ -100,6 +100,6 @@ footer { padding-block: var(--space-md) var(--space-xl); text-align: center; fon
 .board small { color: var(--color-muted); }
 
 footer p { margin: 0 0 var(--space-xs); }
-footer summary { cursor: pointer; }
+footer summary { cursor: pointer; padding: var(--space-sm) var(--space-md); }
 footer details p { max-width: 60ch; margin-inline: auto; }
 footer a { color: inherit; }

@@ -6,10 +6,13 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 const errors = [], browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
 const fail = m => { console.error("ÉCHEC :", m, errors.length ? "\nErreurs page :\n" + errors.join("\n") : ""); process.exit(1); };
 try {
-  for (const lang of ["fr", "en"]) {
+  for (const [lang, blocked] of [["fr", false], ["en", false], ["fr", true]]) {   // le dernier cas : stockage du navigateur bloqué
     const page = await browser.newPage(); await page.setViewport({ width: 390, height: 800 });
     page.on("pageerror", e => errors.push(e.message)); page.on("console", m => m.type() === "error" && errors.push(m.text()));
-    await page.evaluateOnNewDocument(l => { localStorage.clear(); sessionStorage.clear(); localStorage.lang = l; }, lang);
+    await page.evaluateOnNewDocument((l, off) => {
+      if (off) for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(window, k, { get() { throw new DOMException("blocked", "SecurityError"); } });
+      else { localStorage.clear(); sessionStorage.clear(); localStorage.lang = l; }
+    }, lang, blocked);
     await page.goto(SITE); 
     await page.waitForSelector("input.name"); await page.type("input.name", "Testeur"); await page.keyboard.press("Enter");
     await page.waitForSelector(".house"); await page.click(".house.h-gryffondor");
@@ -26,7 +29,7 @@ try {
     }
     const txt = await page.evaluate(() => document.body.innerText);
     if (!/\d+ ?\/ ?10|points/.test(txt)) fail(`écran de fin absent (${lang})`);
-    console.log(`ok ${lang} : 10 questions, fin de partie atteinte`);
+    console.log(`ok ${lang}${blocked ? " (stockage bloqué)" : ""} : 10 questions, fin de partie atteinte`);
     await page.close();
   }
   if (errors.length) fail("erreurs JavaScript dans la console");

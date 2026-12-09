@@ -8,3 +8,4 @@ __pycache__/
 .hallmark/
 static/questions.json
 films/
+verify.json

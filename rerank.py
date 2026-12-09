@@ -5,6 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from langchain_anthropic import ChatAnthropic
+from store import save
 
 load_dotenv()
 BATCH = 50
@@ -42,5 +43,5 @@ for quiz, qs in data.items():
     order = sorted(range(len(qs)), key=lambda i: (qs[i]["score"], qs[i]["difficulty"]))
     for rank, i in enumerate(order):
         qs[i]["difficulty"] = 1 + rank * 5 // len(qs)
-    tmp = path.with_suffix(".tmp"); tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1)); tmp.replace(path)
+    save(path, data)
     print(quiz, "ok")
