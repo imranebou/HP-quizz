@@ -5,8 +5,7 @@
 <title>Quiz Harry Potter</title>
 <!-- Icônes des maisons : game-icons.net (Lorc, Delapouite, Caro Asercion, Lucas Ms), licence CC BY 3.0 : https://creativecommons.org/licenses/by/3.0/ -->
 <meta name="description" content="Quiz Harry Potter : cent questions par livre et par film, quatre réponses, cinq niveaux de difficulté.">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="fonts.css">
 <meta name="author" content="Imrane">
 <meta name="theme-color" content="#1a1410">
 <meta property="og:type" content="website"><meta property="og:title" content="Quiz Harry Potter">
@@ -27,7 +26,7 @@
 <script src="emblems.js"></script>
 <script>
 const TXT = {
-  fr: { credit: "Fait par Imrane", newBest: "Nouveau record !", best: n => `Votre record sur ce quiz : ${n} sur 10.`, privacy: "Vie privée : le jeu garde sur votre appareil votre pseudo, votre maison et vos points. Quand le classement est actif, le pseudo, un identifiant aléatoire, la maison et les points de la semaine sont enregistrés dans un Google Sheet. Les polices sont chargées depuis Google Fonts et Fontshare, qui voient votre adresse IP.", share: "Copier mon résultat", copied: "Copié !", shareText: (s, n, h) => `Quiz Harry Potter : ${s}/${n} pour ${h} !`, credits: "Crédits", fan: "Projet de fan, non affilié à J.K. Rowling, Warner Bros. ni à leurs éditeurs. Harry Potter est une marque de ses ayants droit.", iconsBy: "Icônes des maisons :", licence: "licence", pickHouse: "Choisissez votre maison", changeHouse: "Changer de maison",
+  fr: { credit: "Fait par Imrane", report: "Signaler cette question", newBest: "Nouveau record !", best: n => `Votre record sur ce quiz : ${n} sur 10.`, privacy: "Vie privée : le jeu garde sur votre appareil votre pseudo, votre maison et vos points. Quand le classement est actif, le pseudo, un identifiant aléatoire, la maison et les points de la semaine sont enregistrés dans un Google Sheet.", share: "Copier mon résultat", copied: "Copié !", shareText: (s, n, h) => `Quiz Harry Potter : ${s}/${n} pour ${h} !`, credits: "Crédits", fan: "Projet de fan, non affilié à J.K. Rowling, Warner Bros. ni à leurs éditeurs. Harry Potter est une marque de ses ayants droit.", iconsBy: "Icônes des maisons :", licence: "licence", pickHouse: "Choisissez votre maison", changeHouse: "Changer de maison",
     houses: { gryffondor: ["Gryffondor", "Courage et audace"], serpentard: ["Serpentard", "Ambition et ruse"], poufsouffle: ["Poufsouffle", "Loyauté et travail"], serdaigle: ["Serdaigle", "Sagesse et savoir"], moldu: ["Moldu", "Pas de magie, mais du talent", "les Moldus"] },
     pts: (n, h) => `+${n} ${n > 1 ? "points" : "point"} pour ${h} !`, total: n => `${n} points`,
     housePts: (n, h, t) => `${n} points ce tour pour ${h}. Total sur cet appareil : ${t} points.`, muggleEnd: "Nos Moldus ont du talent", kinds: ["Livres", "Films"], pickFilm: "Choisissez un film",
@@ -44,7 +43,7 @@ const TXT = {
     verdict: ["Sort interdit ! Direction le cours de Défense contre les forces du Mal.", "Pas terrible, relisez quelques chapitres.", "Pas mal du tout, sorcier !", "Digne de Poudlard.", "Parfait ! Dumbledore serait fier de vous."], again: "Rejouer", otherBook: "Autre quiz",
     books: { "Sorcerer’s Stone": "À l’école des sorciers", "Chamber of Secrets": "La Chambre des secrets", "Prisoner of Azkaban": "Le Prisonnier d’Azkaban",
       "Goblet of Fire": "La Coupe de feu", "Order of the Phoenix": "L’Ordre du Phénix", "Half-Blood Prince": "Le Prince de sang-mêlé", "Deathly Hallows": "Les Reliques de la Mort", "Deathly Hallows – Part 1": "Les Reliques de la Mort, partie 1", "Deathly Hallows – Part 2": "Les Reliques de la Mort, partie 2" } },
-  en: { credit: "Made by Imrane", newBest: "New personal best!", best: n => `Your best on this quiz: ${n} out of 10.`, privacy: "Privacy: the game keeps your nickname, house and points on your device. When the leaderboard is on, the nickname, a random id, the house and this week's points are stored in a Google Sheet. Fonts are loaded from Google Fonts and Fontshare, which see your IP address.", share: "Copy my result", copied: "Copied!", shareText: (s, n, h) => `Harry Potter quiz: ${s}/${n} for ${h}!`, credits: "Credits", fan: "Fan project, not affiliated with J.K. Rowling, Warner Bros. or their publishers. Harry Potter is a trademark of its owners.", iconsBy: "House icons:", licence: "licence", pickHouse: "Choose your house", changeHouse: "Change house",
+  en: { credit: "Made by Imrane", report: "Report this question", newBest: "New personal best!", best: n => `Your best on this quiz: ${n} out of 10.`, privacy: "Privacy: the game keeps your nickname, house and points on your device. When the leaderboard is on, the nickname, a random id, the house and this week's points are stored in a Google Sheet.", share: "Copy my result", copied: "Copied!", shareText: (s, n, h) => `Harry Potter quiz: ${s}/${n} for ${h}!`, credits: "Credits", fan: "Fan project, not affiliated with J.K. Rowling, Warner Bros. or their publishers. Harry Potter is a trademark of its owners.", iconsBy: "House icons:", licence: "licence", pickHouse: "Choose your house", changeHouse: "Change house",
     houses: { gryffondor: ["Gryffindor", "Courage and daring"], serpentard: ["Slytherin", "Ambition and cunning"], poufsouffle: ["Hufflepuff", "Loyalty and hard work"], serdaigle: ["Ravenclaw", "Wisdom and learning"], moldu: ["Muggle", "No magic, but plenty of talent", "the Muggles"] },
     pts: (n, h) => `+${n} ${n > 1 ? "points" : "point"} for ${h}!`, total: n => `${n} points`,
     housePts: (n, h, t) => `${n} points this round for ${h}. Total on this device: ${t} points.`, muggleEnd: "Our Muggles have talent", kinds: ["Books", "Films"], pickFilm: "Pick a film",
@@ -91,7 +90,6 @@ let qs, i, score;
 
 // maisons : le choix est mémorisé, chaque maison a son thème (houses.css), les points s'accumulent sur cet appareil
 const HOUSES = ["gryffondor", "serpentard", "poufsouffle", "serdaigle", "moldu"];
-const FONT_HP = "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&display=swap";   // lettres de pierre gravée, pour toutes les maisons
 let house = HOUSES.includes(session.get("house")) ? session.get("house") : null;   // redemandée à chaque nouvelle visite
 const totals = (() => { try { return JSON.parse(local.get("points")) || {}; } catch { return {}; } })();
 let gained = 0, badge;
@@ -106,7 +104,6 @@ const houseFor = () => T().houses[house][2] || houseName();   // « pour Gryffon
 function applyHouse() {
   if (!house) { document.documentElement.removeAttribute("data-theme"); return decorate(); }
   document.documentElement.dataset.theme = house; decorate();
-  if (house !== "moldu" && !document.querySelector(`link[href="${FONT_HP}"]`)) document.head.append(el("link", { rel: "stylesheet", href: FONT_HP }));
 }
 const svg = (h, kind, cls) => { const w = el("span", { className: cls }); w.innerHTML = `<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">${EMBLEMS[h][kind]}</svg>`; return w; };
 function decorate() {   // blason dans l'en-tête, objets et animaux de la maison qui flottent en fond
@@ -226,6 +223,8 @@ async function play() {
   i = score = gained = 0; ask();
 }
 
+const reportUrl = q => "https://github.com/imranebou/HP-quizz/issues/new?" + new URLSearchParams({ title: "Question à vérifier : " + q.question.slice(0, 70),
+  body: `Quiz : ${state.book}\nQuestion : ${q.question}\nRéponse marquée : ${q.options[q.answer]}\n\nCe qui ne va pas :\n` });
 function ask() {
   if (i >= qs.length) return end();
   const q = qs[i];
@@ -240,6 +239,7 @@ function ask() {
     if (k === right) { score++; spell = house === "moldu" ? MUGGLE_CHEER : nextSpell(); if (!calm) spell.fx(buttons[k]); addPoints(buttons[k], q.difficulty * 10); } else buttons[k].classList.add("wrong");
     if (spell) { const w = el("strong", { className: "spell" }, spell.name + (lang === "fr" ? " !" : "!")); w.style.setProperty("--c", `var(${spell.color})`); fb.replaceChildren(w, " " + T().right); }
     else fb.replaceChildren(T().wrong);
+    fb.append(" ", el("a", { className: "report", target: "_blank", rel: "noopener", href: reportUrl(q) }, T().report));   // ouvre une issue GitHub pré-remplie
     next.hidden = false; next.focus();
   } }, text));
   show(
@@ -262,6 +262,7 @@ function record() {   // meilleur score par quiz, gardé sur l'appareil
   return isNew ? T().newBest : prev ? T().best(prev) : "";
 }
 function end() {
+  document.querySelectorAll(".points").forEach(n => n.remove());   // les « +X points » de la dernière réponse ne restent pas sur l'écran de fin
   const [tier, found] = ending(score / qs.length), sp = house === "moldu" ? MUGGLE_END : found;
   const name = el("strong", { className: "spell" }, (Array.isArray(sp.name) ? sp.name[lang === "fr" ? 0 : 1] : sp.name) + (lang === "fr" ? " !" : "!"));
   name.style.setProperty("--c", `var(${sp.color})`);

@@ -44,4 +44,5 @@ Le classement repart de zéro chaque lundi (UTC). Limites : le jeu tourne dans l
 ## Crédits
 
 Icônes : [game-icons.net](https://game-icons.net) (Lorc, Delapouite, Caro Asercion, Lucas Ms), CC BY 3.0. Textes des films d'après Wikipédia (CC BY-SA 4.0).
+Polices hébergées dans `static/fonts/` : Cinzel et Geist (SIL Open Font License), Boska (Fontshare, licence gratuite).
 Projet de fan, non affilié à J.K. Rowling, Warner Bros. ni à leurs éditeurs.
