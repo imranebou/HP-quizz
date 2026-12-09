@@ -1,0 +1,290 @@
+{
+ "Harry Potter and the Sorcerer’s Stone": [
+  {
+   "id": 24,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "La question est mal formulée : « en plus de l'ail » ne colle pas avec la réponse « rien d'autre ». Seul l'ail est évoqué dans le livre."
+  },
+  {
+   "id": 31,
+   "verdict": "ambiguous",
+   "correct_index": 2,
+   "note": "Hagrid croise Ronan puis Bane dans la forêt. Ronan est le premier rencontré, mais la question ne le précise pas."
+  },
+  {
+   "id": 52,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Hermione cite aussi que Rogue marmonnait (option 0) en plus du contact visuel sans cligner des yeux ; la question est floue."
+  },
+  {
+   "id": 75,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Dans le livre : 21 Galions la corne et 5 Knuts la mesure d'yeux de scarabée. En français, les Knuts sont des Noises et les Mornilles sont des Mornilles (Sickles). L'option 3 est donc la plus proche mais contient une erreur de monnaie."
+  }
+ ],
+ "Harry Potter and the Chamber of Secrets": [
+  {
+   "id": 8,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "Question floue : l'équipe de Gryffondor n'utilise pas un seul modèle de balai. Harry vole sur un Nimbus 2000, qui est donc aussi une réponse défendable."
+  },
+  {
+   "id": 11,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "La question dit « Harry Riddle » alors que le personnage est Tom Jedusor (Riddle). Ce que Jedusor fait tournoyer entre ses doigts est la baguette de Harry, mais la formulation est erronée."
+  },
+  {
+   "id": 13,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "Question mal formulée : Peeves apparaît après la découverte, mais il n'est pas « responsable de l'emplacement ». Les quatre options ont la même formule finale, et la mention des araignées est incohérente."
+  },
+  {
+   "id": 22,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "Le personnage est bien Tom Jedusor (Riddle), mais « Tom Elvis » est un faux nom : son deuxième prénom est Marvolo. L'option marquée contient donc une erreur."
+  },
+  {
+   "id": 30,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Les options 0 et 3 décrivent presque le même objet (feu d'artifice Filibuster / Flibuste des jumeaux). La différence Fred/George rend la question floue."
+  },
+  {
+   "id": 60,
+   "verdict": "ambiguous",
+   "correct_index": -1,
+   "note": "Question floue. Dans les livres, Dobby suit simplement Lucius sans qu'on le voie cirer des chaussures ; aucune option n'est clairement établie."
+  },
+  {
+   "id": 95,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Le premier match de la saison est bien Gryffondor contre Serpentard, mais il n'a pas lieu le lendemain de la rencontre avec Lockhart à la librairie. La question est donc floue."
+  }
+ ],
+ "Harry Potter and the Prisoner of Azkaban": [
+  {
+   "id": 18,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "La question est contradictoire : elle parle du majeur et propose un index manquant. Le doigt exact n'est pas clair dans le texte."
+  },
+  {
+   "id": 50,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Les options 0 (Pénélope Granger) et 3 (Penelope) partagent le même prénom. Le personnage est Penelope Clearwater, et l'option 0 est une fausse variante de nom. Les options se recoupent."
+  }
+ ],
+ "Harry Potter and the Goblet of Fire": [
+  {
+   "id": 15,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "Harry achète un peu de tout au chariot, y compris des friandises à la citrouille, donc la question est floue et une autre option est défendable."
+  },
+  {
+   "id": 35,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "L'option 2 (marche qui disparaît) est aussi défendable : la marche trompeuse est celle où la jambe s'enfonce, mais sa description est floue."
+  }
+ ],
+ "Harry Potter and the Order of the Phoenix": [
+  {
+   "id": 19,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "La question est mal formulée (« quel tissu » puis « quel type de sol », lieu incertain entre le Terrier et Square Grimmaurd). Elle est floue et mélange deux questions."
+  },
+  {
+   "id": 20,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "Dans la VF officielle le surnom est « Servilus » (option 1). « Snivellus » est le nom anglais d'origine. Deux options défendables selon l'édition."
+  },
+  {
+   "id": 50,
+   "verdict": "wrong_answer",
+   "correct_index": 0,
+   "note": "Le surnom donné à Rogue est Snivellus, rendu en français par Servilus. Snivelly ne correspond pas au texte."
+  }
+ ],
+ "Harry Potter and the Half-Blood Prince": [
+  {
+   "id": 12,
+   "verdict": "wrong_answer",
+   "correct_index": -1,
+   "note": "Luna évoque la conspiration des Rotfang (cf. question 9). Cette option n'est pas proposée ici et les Ronflaks sont une créature distincte."
+  },
+  {
+   "id": 34,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "La question demande une position, mais la réponse marquée décrit une relation de confiance, pas un poste. Dumbledore était alors professeur de métamorphose et directeur de Gryffondor. Question floue."
+  },
+  {
+   "id": 48,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "Les 300 points concernent la Coupe de Quidditch contre Serdaigle, pas la Coupe des quatre maisons : la formulation est confuse."
+  },
+  {
+   "id": 55,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "Question floue : aucune scène précise du livre ne définit la relation entre Gryffondor et Serpentard dans ce compartiment, et plusieurs réponses sont défendables."
+  }
+ ],
+ "Harry Potter and the Deathly Hallows": [
+  {
+   "id": 39,
+   "verdict": "ambiguous",
+   "correct_index": 2,
+   "note": "La question mélange deux conditions (animaux qui visitent le coin de forêt, ou animaux visibles dans le ciel). Elle est floue, et la liste exacte des animaux cités dans le texte est incertaine."
+  },
+  {
+   "id": 79,
+   "verdict": "ambiguous",
+   "correct_index": -1,
+   "note": "La question est confuse et ne correspond pas clairement à la scène du livre. La réponse marquée, « la sangle de son sac à dos », n'a pas de sens comme objet rattrapé."
+  },
+  {
+   "id": 83,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Dirk Cresswell est bien tué avec Ted Tonks et Gornuk, mais ce n'est pas un Mangemort. La question est donc mal formulée."
+  },
+  {
+   "id": 95,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "Le gâteau en forme de Vif d'or est au Terrier, pas dans le bureau de Scrimgeour. Scrimgeour y vient lui rendre visite. Le lieu cité dans la question est faux."
+  }
+ ],
+ "film: Harry Potter and the Sorcerer’s Stone": [
+  {
+   "id": 0,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "La question demande une boutique, mais la réponse marquée est le Chemin de Traverse lui-même, qui est la rue et non une boutique. Dans le film, Harry apprend aussi qu'il est célèbre au Chaudron Baveur. La question est mal formulée."
+  }
+ ],
+ "film: Harry Potter and the Chamber of Secrets": [
+  {
+   "id": 13,
+   "verdict": "ambiguous",
+   "correct_index": 2,
+   "note": "La question est confuse, avec une prémisse incohérente. Harry trouve bien le journal dans les toilettes de Mimi, mais l'énoncé ne tient pas."
+  }
+ ],
+ "film: Harry Potter and the Prisoner of Azkaban": [
+  {
+   "id": 35,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "Dans le film, Lupin donne du chocolat à Harry. L'option 1 (une Chocogrenouille enchantée) est aussi défendable, car il s'agit d'un chocolat, donc deux options se recoupent."
+  },
+  {
+   "id": 58,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Dans le film, la résolution de Harry après la conversation n'est pas clairement énoncée. La question est floue et la réponse marquée est discutable."
+  }
+ ],
+ "film: Harry Potter and the Goblet of Fire": [
+  {
+   "id": 19,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Le classement des champions à cette épreuve vient du livre et n'est pas montré dans le film, donc la question est floue."
+  },
+  {
+   "id": 22,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "Dans le film, Karkaroff ne nomme personne devant Dumbledore. Il montre sa Marque des Ténèbres à Snape. Cette scène vient du livre. Snape reste la seule réponse plausible."
+  },
+  {
+   "id": 84,
+   "verdict": "ambiguous",
+   "correct_index": 2,
+   "note": "Dans le film, Maugrey ne lance pas l'Imperium sur Harry devant la classe : il montre les trois sortilèges Impardonnables sur une araignée. La résistance de Harry à l'Imperium vient du livre."
+  }
+ ],
+ "film: Harry Potter and the Order of the Phoenix": [
+  {
+   "id": 23,
+   "verdict": "wrong_answer",
+   "correct_index": -1,
+   "note": "Dans le film, Sirius n'accueille pas Harry à King's Cross sous forme de chien, car il est mort. Cette scène vient du livre."
+  },
+  {
+   "id": 72,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "Le personnage est bien Grawp, mais le nom français officiel est « Graup », ce qui rend l'option 3 trompeuse."
+  }
+ ],
+ "film: Harry Potter and the Half-Blood Prince": [
+  {
+   "id": 12,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "Question tautologique et mal formulée : McLaggen est joué par lui-même."
+  },
+  {
+   "id": 14,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "Question contradictoire : Slughorn offre l'hydromel avant l'empoisonnement, puis soigne Ron."
+  },
+  {
+   "id": 15,
+   "verdict": "ambiguous",
+   "correct_index": 2,
+   "note": "Question confuse : aucun personnage nommé ne meurt dans la grotte, et Dumbledore n'y est qu'affaibli."
+  },
+  {
+   "id": 27,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Lupin est correct, mais Maugrey enseigne aussi à Harry dans le quatrième film, sous les traits de Maugrey (en réalité Croupton Jr). Cela rend l'option 1 défendable."
+  },
+  {
+   "id": 79,
+   "verdict": "ambiguous",
+   "correct_index": 3,
+   "note": "Pettigrew devient bien un rat, mais l'énoncé le présente comme « le serviteur de Rogue ». Dans les films, il est le serviteur de Voldemort, et la scène de L'Impasse du Tisseur est absente du film. La question est donc floue."
+  }
+ ],
+ "film: Harry Potter and the Deathly Hallows – Part 1": [
+  {
+   "id": 25,
+   "verdict": "ambiguous",
+   "correct_index": 1,
+   "note": "La question est mal posée : la réponse « Elphias Doge » est le nom donné dans l'énoncé, donc la question est circulaire."
+  }
+ ],
+ "film: Harry Potter and the Deathly Hallows – Part 2": [
+  {
+   "id": 14,
+   "verdict": "ambiguous",
+   "correct_index": 0,
+   "note": "Dans le film, c'est Crabbe qui lance le Feudeymon et en meurt, pas Goyle. Le sort est correct, mais le personnage cité est faux."
+  },
+  {
+   "id": 19,
+   "verdict": "wrong_answer",
+   "correct_index": -1,
+   "note": "Dans le film, ils sauvent Drago et Goyle. Zabini n'est pas dans la Salle sur Demande et Crabbe meurt. Aucune option n'est correcte."
+  }
+ ]
+}

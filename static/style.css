@@ -2,7 +2,7 @@
  * nav: one header with a language switch · signature: embers rising behind a near-black Great Hall and a burst of sparks on every right answer · states: loading, empty, error, question, answered, result
  * axes: dark/high-contrast-serif/warm · posture: full-palette · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V3 · weakest: R, the user asked for more magic so embers, stars and sparks stay, all on transform and opacity and off under reduced motion; the ramp never fills a box */
-/* Hallmark · waive 37 · five font families listed, but each house theme loads only its own display face so a page never uses more than two · the quiz offers four Hogwarts houses, each with its own typeface */
+/* Hallmark · waive 37 · four font families listed, but a page uses two at most: Cinzel for the house themes or Boska before a house is chosen, plus Geist for text · the quiz opens on a neutral Kiln look then switches to the chosen Hogwarts house */
 /* waive: Kiln's "nothing pulses, flickers or glows" and "no heat glow behind text": the user asked for a magical Harry Potter look and a Patronus-blue right answer (a second hue), so one soft ember glow sits in the corner and particles drift behind the content */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -51,7 +51,7 @@ header p { color: var(--color-muted); margin-top: var(--space-sm); font-size: va
 .opt.wrong { background: var(--color-wrong); color: var(--color-ink); box-shadow: 0 0 28px color-mix(in oklab, var(--color-wrong) 55%, transparent); text-decoration: line-through; }
 .opt:disabled:not(.right):not(.wrong) { color: var(--color-muted); background: var(--color-paper); cursor: default; }
 
-.question { font-size: var(--text-3xl); line-height: 1.15; max-width: none; text-wrap: pretty; }
+.question { font-family: var(--font-body); font-weight: 500; font-size: var(--text-2xl); line-height: 1.15; max-width: none; text-wrap: pretty; }
 .track { height: 6px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: hidden; }
 .track > i { display: block; height: 100%; width: 100%; background: var(--color-accent); transform-origin: left; transition: transform var(--dur-long) var(--ease-out); }
 .meta { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--color-muted); }
@@ -86,3 +86,20 @@ footer { padding-block: var(--space-md) var(--space-xl); text-align: center; fon
 .flame { position: fixed; width: 15px; height: 28px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: var(--c); box-shadow: 0 0 22px 3px var(--c); pointer-events: none; z-index: var(--z-toast); }
 .feather { position: fixed; width: 5px; height: 26px; border-radius: var(--radius-pill); background: var(--c); pointer-events: none; z-index: var(--z-toast); }
 .confetti { position: fixed; width: 10px; height: 17px; background: var(--c); pointer-events: none; z-index: var(--z-toast); }
+.crest { position: absolute; right: var(--space-lg); top: var(--space-md); width: 150px; color: var(--color-accent); opacity: 0.2; pointer-events: none; animation: breathe 7s var(--ease-in-out) infinite alternate; }
+.crest svg, .house svg, .points svg { display: block; width: 100%; height: auto; }
+.deco { position: absolute; color: var(--color-accent); opacity: 0.09; rotate: var(--r, 0deg); animation: drift var(--t, 20s) var(--ease-in-out) var(--d, 0s) infinite alternate; }
+@keyframes breathe { from { transform: scale(1); opacity: 0.16; } to { transform: scale(1.05); opacity: 0.28; } }
+@keyframes drift { from { transform: translateY(0); } to { transform: translateY(-34px); } }
+@media (max-width: 40rem) { .crest { width: 84px; } }
+
+/* classement de la semaine et saisie du pseudo */
+.name { font: inherit; color: var(--color-ink); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-well); padding: var(--space-md); margin-right: var(--space-sm); min-width: 14rem; }
+.board { list-style: none; padding: 0; margin: 0 0 1.4rem; }
+.board li { display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); }
+.board small { color: var(--color-muted); }
+
+footer p { margin: 0 0 var(--space-xs); }
+footer summary { cursor: pointer; }
+footer details p { max-width: 60ch; margin-inline: auto; }
+footer a { color: inherit; }

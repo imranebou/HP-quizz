@@ -3,26 +3,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz Harry Potter</title>
+<!-- Icônes des maisons : game-icons.net (Lorc, Delapouite, Caro Asercion, Lucas Ms), licence CC BY 3.0 : https://creativecommons.org/licenses/by/3.0/ -->
 <meta name="description" content="Quiz Harry Potter : cent questions par livre et par film, quatre réponses, cinq niveaux de difficulté.">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <meta name="author" content="Imrane">
+<meta name="theme-color" content="#1a1410">
+<meta property="og:type" content="website"><meta property="og:title" content="Quiz Harry Potter">
+<meta property="og:description" content="Cent questions par livre et par film, cinq niveaux, cinq maisons. Quelle maison gagnera cette semaine ?">
+<meta property="og:image" content="https://imranebou.github.io/HP-quizz/og.png"><meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="houses.css">
 <div id="magic" aria-hidden="true"></div>
-<header><div class="glow" aria-hidden="true"></div><div class="wrap">
+<header><div class="glow" aria-hidden="true"></div><div class="crest" id="crest" aria-hidden="true"></div><div class="wrap">
   <div class="row lang" role="group" aria-label="Langue / Language" id="lang"></div>
   <h1 id="title"></h1>
   <p id="sub"></p>
 </div></div></header>
 <main class="wrap" id="app" aria-live="polite"><noscript>Ce quiz a besoin de JavaScript.</noscript></main>
 <footer class="wrap" id="credit"></footer>
+<script src="config.js"></script>
+<script src="emblems.js"></script>
 <script>
 const TXT = {
-  fr: { credit: "Fait par Imrane", pickHouse: "Choisissez votre maison", changeHouse: "Changer de maison",
+  fr: { credit: "Fait par Imrane", share: "Copier mon résultat", copied: "Copié !", shareText: (s, n, h) => `Quiz Harry Potter : ${s}/${n} pour ${h} !`, credits: "Crédits", fan: "Projet de fan, non affilié à J.K. Rowling, Warner Bros. ni à leurs éditeurs. Harry Potter est une marque de ses ayants droit.", iconsBy: "Icônes des maisons :", licence: "licence", pickHouse: "Choisissez votre maison", changeHouse: "Changer de maison",
     houses: { gryffondor: ["Gryffondor", "Courage et audace"], serpentard: ["Serpentard", "Ambition et ruse"], poufsouffle: ["Poufsouffle", "Loyauté et travail"], serdaigle: ["Serdaigle", "Sagesse et savoir"], moldu: ["Moldu", "Pas de magie, mais du talent", "les Moldus"] },
     pts: (n, h) => `+${n} ${n > 1 ? "points" : "point"} pour ${h} !`, total: n => `${n} points`,
-    housePts: (n, h, t) => `${n} points ce tour pour ${h}. Total sur cet appareil : ${t} points.`, muggleEnd: "Nos Moldus ont du talent", src: "Questions des films d'après Wikipédia (CC BY-SA 4.0)", kinds: ["Livres", "Films"], pickFilm: "Choisissez un film",
+    housePts: (n, h, t) => `${n} points ce tour pour ${h}. Total sur cet appareil : ${t} points.`, muggleEnd: "Nos Moldus ont du talent", kinds: ["Livres", "Films"], pickFilm: "Choisissez un film",
+    askName: "Quel est votre nom de sorcier ?", namePh: "Votre pseudo", ok: "Entrer", nameEmpty: "Entrez un pseudo.", nameBad: "Ce pseudo n'est pas permis.",
+    namePublic: "20 caractères max. Le pseudo est public : il apparaît dans le classement. N'indiquez ni e-mail ni vrai nom.",
+    board: "Classement", boardTitle: "Classement de la semaine", weekReset: "Remis à zéro chaque lundi.", houseRank: "Les 5 maisons", topPlayers: "Meilleurs joueurs",
+    noScores: "Personne n'a encore de points cette semaine.", noBoard: "Classement indisponible pour l'instant.", changeName: "Changer de pseudo",
     title: "Quiz Harry Potter", sub: "Cent questions par livre et par film, du très facile au très difficile. Une seule bonne réponse sur quatre.",
     loadBooks: "Chargement des livres", down: "Le serveur ne répond pas.", retry: "Réessayer", none: "Pas encore de questions ici, elles arrivent bientôt.",
     pickBook: "Choisissez un tome", pickLevel: "Choisissez un niveau", all: "Tous", level: n => `Niveau ${n}`, play: "Jouer",
@@ -30,12 +42,16 @@ const TXT = {
     qOf: (i, n) => `Question ${i} sur ${n}`, next: "Question suivante", seeScore: "Voir le score", net: "Erreur réseau, réessayez.",
     right: "Bonne réponse.", wrong: "Raté. La bonne réponse est en surbrillance.", scoreOf: (s, n) => `${s} sur ${n}`,
     verdict: ["Sort interdit ! Direction le cours de Défense contre les forces du Mal.", "Pas terrible, relisez quelques chapitres.", "Pas mal du tout, sorcier !", "Digne de Poudlard.", "Parfait ! Dumbledore serait fier de vous."], again: "Rejouer", otherBook: "Changer de tome",
-    books: { "Sorcerer’s Stone": "À l'école des sorciers", "Chamber of Secrets": "La Chambre des secrets", "Prisoner of Azkaban": "Le Prisonnier d'Azkaban",
-      "Goblet of Fire": "La Coupe de feu", "Order of the Phoenix": "L'Ordre du Phénix", "Half-Blood Prince": "Le Prince de sang-mêlé", "Deathly Hallows": "Les Reliques de la Mort", "Deathly Hallows – Part 1": "Les Reliques de la Mort, partie 1", "Deathly Hallows – Part 2": "Les Reliques de la Mort, partie 2" } },
-  en: { credit: "Made by Imrane", pickHouse: "Choose your house", changeHouse: "Change house",
+    books: { "Sorcerer’s Stone": "À l’école des sorciers", "Chamber of Secrets": "La Chambre des secrets", "Prisoner of Azkaban": "Le Prisonnier d’Azkaban",
+      "Goblet of Fire": "La Coupe de feu", "Order of the Phoenix": "L’Ordre du Phénix", "Half-Blood Prince": "Le Prince de sang-mêlé", "Deathly Hallows": "Les Reliques de la Mort", "Deathly Hallows – Part 1": "Les Reliques de la Mort, partie 1", "Deathly Hallows – Part 2": "Les Reliques de la Mort, partie 2" } },
+  en: { credit: "Made by Imrane", share: "Copy my result", copied: "Copied!", shareText: (s, n, h) => `Harry Potter quiz: ${s}/${n} for ${h}!`, credits: "Credits", fan: "Fan project, not affiliated with J.K. Rowling, Warner Bros. or their publishers. Harry Potter is a trademark of its owners.", iconsBy: "House icons:", licence: "licence", pickHouse: "Choose your house", changeHouse: "Change house",
     houses: { gryffondor: ["Gryffindor", "Courage and daring"], serpentard: ["Slytherin", "Ambition and cunning"], poufsouffle: ["Hufflepuff", "Loyalty and hard work"], serdaigle: ["Ravenclaw", "Wisdom and learning"], moldu: ["Muggle", "No magic, but plenty of talent", "the Muggles"] },
     pts: (n, h) => `+${n} ${n > 1 ? "points" : "point"} for ${h}!`, total: n => `${n} points`,
-    housePts: (n, h, t) => `${n} points this round for ${h}. Total on this device: ${t} points.`, muggleEnd: "Our Muggles have talent", src: "Film questions based on Wikipedia (CC BY-SA 4.0)", kinds: ["Books", "Films"], pickFilm: "Pick a film",
+    housePts: (n, h, t) => `${n} points this round for ${h}. Total on this device: ${t} points.`, muggleEnd: "Our Muggles have talent", kinds: ["Books", "Films"], pickFilm: "Pick a film",
+    askName: "What is your wizard name?", namePh: "Your nickname", ok: "Enter", nameEmpty: "Enter a nickname.", nameBad: "That nickname is not allowed.",
+    namePublic: "20 characters max. The nickname is public: it appears on the leaderboard. Do not enter an email or your real name.",
+    board: "Leaderboard", boardTitle: "This week's leaderboard", weekReset: "Reset every Monday.", houseRank: "The 5 houses", topPlayers: "Top players",
+    noScores: "Nobody has points this week yet.", noBoard: "Leaderboard unavailable right now.", changeName: "Change nickname",
     title: "Harry Potter Quiz", sub: "One hundred questions per book and per film, from very easy to very hard. Four answers, only one is right.",
     loadBooks: "Loading books", down: "The server is not responding.", retry: "Try again", none: "No questions here yet, they are coming soon.",
     pickBook: "Pick a book", pickLevel: "Pick a level", all: "All", level: n => `Level ${n}`, play: "Play",
@@ -64,31 +80,73 @@ const el = (tag, attrs = {}, ...kids) => {
   e.append(...kids); return e;
 };
 const show = (...nodes) => app.replaceChildren(el("section", { className: "card" }, ...nodes));
-const state = { book: null, level: 0, kind: "book" };
+const state = { book: null, level: 0, kind: "film" };
 let qs, i, score;
 
 // maisons : le choix est mémorisé, chaque maison a son thème (houses.css), les points s'accumulent sur cet appareil
 const HOUSES = ["gryffondor", "serpentard", "poufsouffle", "serdaigle", "moldu"];
-const FONTS = { poufsouffle: "https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap", serdaigle: "https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" };
+const FONT_HP = "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&display=swap";   // lettres de pierre gravée, pour toutes les maisons
 let house = HOUSES.includes(sessionStorage.house) ? sessionStorage.house : null;   // redemandée à chaque nouvelle visite
 const totals = JSON.parse(localStorage.points || "{}");
 let gained = 0, badge;
+// classement hebdo : Google Sheets (sheets.gs). Sans config, tout reste local.
+const CFG = window.HPQ || {}, pid = localStorage.pid ||= crypto.randomUUID();
+let name = localStorage.name || "";
+const send = body => { if (CFG.url) fetch(CFG.url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) }).catch(() => {}); };   // text/plain : pas de preflight CORS
+const getBoard = () => CFG.url ? fetch(CFG.url).then(r => r.json()) : Promise.reject("off");
+const BAD = /(^|[^a-z])(pute|fdp|ntm|tg)([^a-z]|$)|connard|salop|encul|merde|fuck|shit|bitch|nigg|nazi|hitler/i;
 const houseName = () => T().houses[house][0];
 const houseFor = () => T().houses[house][2] || houseName();   // « pour Gryffondor », « pour les Moldus »
 function applyHouse() {
-  if (!house) return document.documentElement.removeAttribute("data-theme");
-  document.documentElement.dataset.theme = house;
-  if (FONTS[house] && !document.querySelector(`link[href="${FONTS[house]}"]`)) document.head.append(el("link", { rel: "stylesheet", href: FONTS[house] }));
+  if (!house) { document.documentElement.removeAttribute("data-theme"); return decorate(); }
+  document.documentElement.dataset.theme = house; decorate();
+  if (house !== "moldu" && !document.querySelector(`link[href="${FONT_HP}"]`)) document.head.append(el("link", { rel: "stylesheet", href: FONT_HP }));
+}
+const svg = (h, kind, cls) => { const w = el("span", { className: cls }); w.innerHTML = `<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">${EMBLEMS[h][kind]}</svg>`; return w; };
+function decorate() {   // blason dans l'en-tête, objets et animaux de la maison qui flottent en fond
+  document.querySelectorAll(".deco").forEach(n => n.remove());
+  const crest = document.getElementById("crest"); crest.replaceChildren();
+  if (!house || !EMBLEMS[house]) return;
+  crest.append(svg(house, "animal", "emblem"));
+  if (calm) return;
+  for (let k = 0; k < 9; k++) {
+    const d = svg(house, k % 2 ? "object" : "animal", "deco"), z = rnd(56, 120);
+    Object.assign(d.style, { left: rnd(2, 92) + "%", top: rnd(4, 88) + "%", width: z + "px" });
+    d.style.setProperty("--t", rnd(16, 28) + "s"); d.style.setProperty("--d", -rnd(0, 20) + "s"); d.style.setProperty("--r", rnd(-18, 18) + "deg");
+    document.getElementById("magic").append(d);
+  }
 }
 const showBadge = () => { badge.textContent = `${houseName()}, ${T().total(totals[house] || 0)}`; };
+function askName() {
+  const inp = el("input", { className: "name", maxLength: 20, placeholder: T().namePh, value: name, autocomplete: "nickname", ariaLabel: T().askName }), err = el("p", { className: "err" });
+  const go = e => { e.preventDefault(); const v = inp.value.trim().replace(/\s+/g, " ");
+    if (!v) return void (err.textContent = T().nameEmpty);
+    if (BAD.test(v)) return void (err.textContent = T().nameBad);
+    name = localStorage.name = v; head(); menu(); };
+  show(el("h2", {}, T().askName), el("form", { onsubmit: go }, inp, el("button", { className: "btn btn--primary", type: "submit" }, T().ok)), el("p", { className: "label" }, T().namePublic), err);
+  inp.focus();
+}
+async function board() {
+  show(el("div", { className: "skel" }));
+  const back = el("button", { className: "btn", onclick: menu }, T().back);
+  try {
+    const { top, houses: hs } = await getBoard();
+    const rows = (a, f) => a.length ? el("ol", { className: "board" }, ...a.map(f)) : el("p", {}, T().noScores);
+    show(el("h2", {}, T().boardTitle), el("p", { className: "label" }, T().weekReset),
+      el("h3", {}, T().houseRank), rows(hs, r => el("li", {}, el("span", {}, T().houses[r.house][0]), el("b", {}, String(r.points)))),
+      el("h3", {}, T().topPlayers), rows(top, r => el("li", {}, el("span", {}, r.name, el("small", {}, ` ${T().houses[r.house][0]}`)), el("b", {}, String(r.points)))),
+      el("div", { className: "row" }, back, el("button", { className: "pill", onclick: askName }, T().changeName)));
+  } catch { show(el("p", { className: "err" }, T().noBoard), back); }
+}
 function pickHouse() {
   show(el("h2", {}, T().pickHouse), el("div", { className: "houses" }, ...HOUSES.map(h =>
     el("button", { className: `house h-${h}`, onclick: () => { house = sessionStorage.house = h; applyHouse(); head(); menu(); } },
-      el("strong", {}, T().houses[h][0]), el("span", {}, T().houses[h][1])))));
+      el("strong", {}, T().houses[h][0]), el("span", {}, T().houses[h][1]), ...(EMBLEMS[h] ? [svg(h, "animal", "emblem")] : [])))));
 }
 function addPoints(node, n) {   // le texte « +X points pour la maison » s'envole de la bonne réponse
   gained += n; totals[house] = (totals[house] || 0) + n; localStorage.points = JSON.stringify(totals); if (badge) showBadge();
-  const [x, y] = mid(node), p = el("div", { className: "points" }, T().pts(n, houseFor()));
+  send({ pid, name, house, points: n });
+  const [x, y] = mid(node), p = el("div", { className: "points" }, ...(EMBLEMS[house] ? [svg(house, "object", "emblem")] : []), T().pts(n, houseFor()));
   p.style.left = x + "px"; p.style.top = y + "px"; document.body.append(p);
   if (calm) return void setTimeout(() => p.remove(), 2200);
   p.animate([{ transform: "translateY(0) scale(0.7)", opacity: 0 }, { transform: "translateY(-30px) scale(1.15)", opacity: 1, offset: 0.2 }, { transform: "translateY(-120px) scale(1)", opacity: 0 }],
@@ -98,13 +156,15 @@ function addPoints(node, n) {   // le texte « +X points pour la maison » s'env
 
 function head() {
   document.documentElement.lang = lang; document.title = T().title;
-  title.textContent = T().title; sub.textContent = T().sub; credit.replaceChildren(T().credit, document.createElement("br"), T().src);
+  title.textContent = T().title; sub.textContent = T().sub; credit.replaceChildren(el("p", {}, T().credit), el("details", {}, el("summary", {}, T().credits),
+    el("p", {}, T().fan), el("p", {}, T().iconsBy + " ", el("a", { href: "https://game-icons.net", rel: "noopener" }, "game-icons.net"),
+      " (Lorc, Delapouite, Caro Asercion, Lucas Ms), ", el("a", { href: "https://creativecommons.org/licenses/by/3.0/", rel: "noopener" }, "CC BY 3.0"), ".")));
   document.getElementById("lang").replaceChildren(...["fr", "en"].map(l =>
     el("button", { className: "pill", ariaPressed: String(l === lang), onclick: () => { lang = localStorage.lang = l; head(); menu(); } }, l.toUpperCase())));
   badge = null;
   if (house) {
     badge = el("button", { className: "pill", title: T().changeHouse, onclick: () => { house = null; sessionStorage.removeItem("house"); applyHouse(); head(); menu(); } });
-    showBadge(); document.getElementById("lang").append(badge);
+    showBadge(); document.getElementById("lang").append(badge, ...(CFG.url ? [el("button", { className: "pill", onclick: board }, T().board)] : []));
   }
 }
 
@@ -122,7 +182,11 @@ const cards = films => {
   draw(); return box;
 };
 
+// touches 1 à 4 : répondre sans la souris (Entrée passe à la suite, le bouton suivant a le focus)
+document.addEventListener("keydown", e => { const b = /^[1-4]$/.test(e.key) && document.querySelectorAll(".opt")[e.key - 1]; if (b && !b.disabled && !e.target.matches("input")) b.click(); });
+
 async function menu() {
+  if (!name) return askName();
   if (!house) return pickHouse();
   show(el("p", { className: "label" }, T().loadBooks), el("div", { className: "skel" }));
   let books;
@@ -138,7 +202,7 @@ async function menu() {
     draw(); return row;
   };
   show(
-    el("div", { className: "row", role: "group", ariaLabel: "Type" }, ...[["book", T().kinds[0]], ["film", T().kinds[1]]].map(([v, t]) =>
+    el("div", { className: "row", role: "group", ariaLabel: "Type" }, ...[["film", T().kinds[1]], ["book", T().kinds[0]]].map(([v, t]) =>
       el("button", { className: "pill", ariaPressed: String(state.kind === v), onclick: () => { state.kind = v; menu(); } }, t))),
     el("p", { className: "label" }, state.kind === "film" ? T().pickFilm : T().pickBook),
     state.kind === "film" ? cards(books) : group(books.map(b => [b, bookName(b)]), "book", T().pickBook),
@@ -180,6 +244,11 @@ function ask() {
   );
 }
 
+async function shareScore(e) {
+  const data = { text: T().shareText(score, qs.length, houseFor()), url: location.href.split("?")[0] };
+  if (navigator.share) return void navigator.share(data).catch(() => {});
+  await navigator.clipboard.writeText(`${data.text} ${data.url}`); e.target.textContent = T().copied;
+}
 function end() {
   const [tier, found] = ending(score / qs.length), sp = house === "moldu" ? MUGGLE_END : found;
   const name = el("strong", { className: "spell" }, (Array.isArray(sp.name) ? sp.name[lang === "fr" ? 0 : 1] : sp.name) + (lang === "fr" ? " !" : "!"));
@@ -191,7 +260,8 @@ function end() {
     el("p", { className: "msg" }, T().housePts(gained, houseFor(), totals[house] || 0)),
     el("div", { className: "row" },
       el("button", { className: "btn btn--primary", onclick: play }, T().again),
-      el("button", { className: "btn", onclick: menu }, T().otherBook)),
+      el("button", { className: "btn", onclick: menu }, T().otherBook),
+      el("button", { className: "btn", onclick: shareScore }, T().share)),
   );
   if (!calm) setTimeout(() => sp.fx(document.querySelector(".score")), 250);
 }

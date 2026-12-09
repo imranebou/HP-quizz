@@ -4,7 +4,7 @@
   --h-serpentard-bg: oklch(19.5% 0.05 160); --h-serpentard-accent: oklch(72% 0.17 155);
   --h-poufsouffle-bg: oklch(22% 0.025 85); --h-poufsouffle-accent: oklch(87% 0.175 96);
   --h-serdaigle-bg: oklch(18.5% 0.052 264); --h-serdaigle-accent: oklch(70% 0.1 65);
-  --h-moldu-bg: oklch(94% 0.008 250); --h-moldu-accent: oklch(50% 0.17 255); --h-moldu-ink: oklch(20% 0.01 250); --h-moldu-ink-2: oklch(38% 0.01 250);
+  --h-moldu-bg: oklch(29% 0.01 250); --h-moldu-accent: oklch(72% 0.1 245); --h-moldu-ink: oklch(90% 0.008 250); --h-moldu-ink-2: oklch(80% 0.01 250);
 }
 html[data-theme="gryffondor"] { --color-paper: oklch(19% 0.06 22); --color-paper-2: var(--h-gryffondor-bg); --color-paper-3: oklch(30% 0.075 22);
   --color-accent: var(--h-gryffondor-accent); --color-accent-ink: oklch(18% 0.05 22); --color-focus: oklch(88% 0.13 80); --heat-0: oklch(12% 0.05 22); }
@@ -12,19 +12,16 @@ html[data-theme="serpentard"] { --color-paper: oklch(15% 0.04 160); --color-pape
   --color-accent: var(--h-serpentard-accent); --color-accent-ink: oklch(14% 0.04 160); --color-focus: oklch(82% 0.17 155); --heat-0: oklch(9% 0.03 160); }
 html[data-theme="poufsouffle"] { --color-paper: oklch(17% 0.02 85); --color-paper-2: var(--h-poufsouffle-bg); --color-paper-3: oklch(27% 0.03 85);
   --color-accent: var(--h-poufsouffle-accent); --color-accent-ink: oklch(18% 0.03 85); --color-focus: oklch(90% 0.16 100); --heat-0: oklch(11% 0.02 85);
-  --font-display: "Chillax", ui-rounded, ui-sans-serif, sans-serif; --font-body: var(--font-display); --display-weight: 600; }
+  }
 html[data-theme="serdaigle"] { --color-paper: oklch(14% 0.048 264); --color-paper-2: var(--h-serdaigle-bg); --color-paper-3: oklch(23% 0.055 264);
   --color-accent: var(--h-serdaigle-accent); --color-accent-ink: oklch(16% 0.05 264); --color-focus: oklch(78% 0.11 70); --heat-0: oklch(9% 0.04 264);
-  --font-display: "Mona Sans", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display); --display-weight: 300;
-  --radius-card: 0; --radius-well: 0; --radius-pill: 0; }
-html[data-theme="serdaigle"] header h1 { font-stretch: 125%; }
-html[data-theme="moldu"] { color-scheme: light; --color-paper: oklch(97% 0.005 250); --color-paper-2: var(--h-moldu-bg); --color-paper-3: oklch(90% 0.01 250);
-  --color-ink: var(--h-moldu-ink); --color-ink-2: var(--h-moldu-ink-2); --color-muted: oklch(45% 0.01 250); --color-rule: oklch(85% 0.01 250);
-  --color-accent: var(--h-moldu-accent); --color-accent-ink: oklch(98% 0.005 250); --color-focus: var(--h-moldu-accent); --heat-0: oklch(20% 0.01 250);
-  --heat-5: oklch(75% 0.16 85); --heat-6: oklch(65% 0.14 85); --color-patronus: oklch(42% 0.14 240); --color-wrong: oklch(74% 0.14 27);
+  }
+html[data-theme="moldu"] { --color-paper: oklch(24% 0.008 250); --color-paper-2: var(--h-moldu-bg); --color-paper-3: oklch(34% 0.012 250);
+  --color-ink: var(--h-moldu-ink); --color-ink-2: var(--h-moldu-ink-2); --color-muted: oklch(68% 0.01 250); --color-rule: oklch(95% 0.005 250 / 0.14);
+  --color-accent: var(--h-moldu-accent); --color-accent-ink: oklch(18% 0.01 250); --color-focus: oklch(80% 0.1 245); --heat-0: oklch(14% 0.008 250);
   --font-display: ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display); --display-weight: 700;
   --radius-card: 12px; --radius-well: 8px; --radius-pill: 8px; }
-html[data-theme="moldu"] #magic, html[data-theme="moldu"] .glow { display: none; }
+html[data-theme="moldu"] #magic i, html[data-theme="moldu"] .glow { display: none; }   /* ni étoiles ni braises : seuls les objets ordinaires flottent */
 
 .houses { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-sm); }
 .h-gryffondor { --hb: var(--h-gryffondor-bg); --ha: var(--h-gryffondor-accent); }
@@ -32,7 +29,7 @@ html[data-theme="moldu"] #magic, html[data-theme="moldu"] .glow { display: none;
 .h-poufsouffle { --hb: var(--h-poufsouffle-bg); --ha: var(--h-poufsouffle-accent); }
 .h-serdaigle { --hb: var(--h-serdaigle-bg); --ha: var(--h-serdaigle-accent); }
 .h-moldu { --hb: var(--h-moldu-bg); --ha: var(--h-moldu-accent); --hi: var(--h-moldu-ink); --hs: var(--h-moldu-ink-2); }
-.house { display: flex; flex-direction: column; gap: var(--space-xs); min-height: 140px; padding: var(--space-lg); text-align: left; border: 0; border-radius: var(--radius-well);
+.house { position: relative; display: flex; flex-direction: column; gap: var(--space-xs); min-height: 140px; padding: var(--space-lg); text-align: left; border: 0; border-radius: var(--radius-well);
   cursor: pointer; color: var(--hi, var(--color-ink)); background: var(--hb); box-shadow: inset 0 0 0 2px var(--ha);
   transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
 .house strong { font-size: var(--text-3xl); line-height: 1; font-weight: 600; color: var(--ha); }
@@ -44,3 +41,15 @@ html[data-theme="moldu"] #magic, html[data-theme="moldu"] .glow { display: none;
   font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--display-weight); color: var(--color-accent);
   text-shadow: 0 0 22px color-mix(in oklab, var(--color-accent) 80%, transparent), 0 2px 0 var(--color-paper); }
 @media (max-width: 40rem) { .points { font-size: var(--text-xl); white-space: normal; width: 80vw; } }
+.house .emblem { position: absolute; right: var(--space-md); top: var(--space-md); width: 64px; color: var(--ha); }
+.points { display: flex; flex-direction: column; align-items: center; gap: var(--space-2xs); }
+.points .emblem { width: 44px; color: var(--color-accent); }
+
+/* les quatre maisons : lettres gravées, coins francs, double filet doré. Le Moldu reste ordinaire. */
+html[data-theme="gryffondor"], html[data-theme="serpentard"], html[data-theme="poufsouffle"], html[data-theme="serdaigle"] {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif; --display-weight: 600; --tracking-display: 0.02em;
+  --radius-card: 10px; --radius-well: 6px; --radius-pill: 6px; }
+html[data-theme="serdaigle"] { --radius-card: 2px; --radius-well: 2px; --radius-pill: 2px; }
+html[data-theme]:not([data-theme="moldu"]) header .wrap::after { content: ""; display: block; height: var(--space-2xs); margin-top: var(--space-lg);
+  border-block: var(--rule-hair) solid color-mix(in oklab, var(--color-accent) 55%, transparent); }
+html[data-theme]:not([data-theme="moldu"]) .card { box-shadow: inset 0 0 0 var(--rule-hair) color-mix(in oklab, var(--color-accent) 35%, transparent); }
